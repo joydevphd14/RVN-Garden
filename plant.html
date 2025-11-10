@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Plant — Details</title>
+<style>
+  body{font-family:system-ui,Arial,sans-serif;max-width:800px;margin:0 auto;padding:16px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+  .card{border:1px solid #ddd;border-radius:12px;padding:12px}
+  .pill{display:inline-block;padding:4px 8px;border:1px solid #ccc;border-radius:999px;font-size:12px}
+  img{max-width:100%;border-radius:12px;border:1px solid #eee}
+  a.btn{display:inline-block;padding:8px 12px;border:1px solid #333;border-radius:8px;text-decoration:none}
+</style>
+</head>
+<body>
+<a href="index.html" class="btn">← Back</a>
+<h1 id="title">Plant</h1>
+<div id="meta" class="grid"></div>
+<h2>Care & Maintenance</h2>
+<ul id="care"></ul>
+<h2>Photos</h2>
+<div id="photos" class="grid"></div>
+<script>
+async function load(){
+  const params = new URLSearchParams(location.search);
+  const id = params.get('id');
+  const res = await fetch('data/plants.json');
+  const data = await res.json();
+  const plant = data.plants.find(p => p.id === id);
+  const title = document.getElementById('title');
+  const meta = document.getElementById('meta');
+  const care = document.getElementById('care');
+  const photos = document.getElementById('photos');
+  if(!plant){
+    title.textContent = 'Plant not found';
+    return;
+  }
+  title.textContent = plant.name_common + ' (' + plant.id + ')';
+  meta.innerHTML = \`
+    <div class="card"><strong>Botanical:</strong><br><em>\${plant.name_botanical}</em></div>
+    <div class="card"><strong>Planted on:</strong><br>\${plant.planted_on}</div>
+    <div class="card"><strong>Sunlight:</strong><br>\${plant.sunlight}</div>
+    <div class="card"><strong>Watering:</strong><br>\${plant.watering}</div>
+    <div class="card"><strong>Fertilizer:</strong><br>\${plant.fertilizer}</div>
+    <div class="card"><strong>Pruning:</strong><br>\${plant.pruning}</div>
+    <div class="card"><strong>Last maintenance:</strong><br>\${plant.last_maintenance}</div>
+    <div class="card"><strong>Next due:</strong><br>\${plant.next_due}</div>
+  \`;
+  const items = [
+    'Pests: ' + plant.pests,
+    'Notes: ' + plant.notes
+  ];
+  items.forEach(t => {
+    const li = document.createElement('li');
+    li.textContent = t;
+    care.appendChild(li);
+  });
+  plant.photos.forEach(src => {
+    const im = document.createElement('img');
+    im.src = src;
+    im.alt = plant.name_common;
+    photos.appendChild(im);
+  });
+}
+load();
+</script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Garden QR — Plant Directory</title>
+<style>
+  body{font-family:system-ui,Arial,sans-serif;max-width:1000px;margin:0 auto;padding:16px}
+  header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:16px}
+  .card{border:1px solid #ddd;border-radius:12px;padding:12px}
+  .meta{font-size:14px;color:#333}
+  .search{width:100%;max-width:380px;padding:10px;border:1px solid #ccc;border-radius:8px}
+  a.btn{display:inline-block;padding:8px 12px;border:1px solid #333;border-radius:8px;text-decoration:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>Garden QR — Plant Directory</h1>
+  <input id="q" class="search" placeholder="Search by name or ID…" />
+</header>
+<div id="list" class="grid"></div>
+<script>
+async function load(){
+  const res = await fetch('data/plants.json');
+  const data = await res.json();
+  window.BASE_URL = data.base_url;
+  const plants = data.plants;
+  const list = document.getElementById('list');
+  const q = document.getElementById('q');
+  function draw(filter=''){
+    list.innerHTML = '';
+    const key = filter.trim().toLowerCase();
+    plants.filter(p => !key || p.name_common.toLowerCase().includes(key) || p.id.toLowerCase().includes(key))
+      .forEach(p => {
+        const el = document.createElement('div');
+        el.className = 'card';
+        el.innerHTML = \`
+          <h3>\${p.name_common} <small>(\${p.id})</small></h3>
+          <div class="meta"><em>\${p.name_botanical}</em></div>
+          <div class="meta">Planted: \${p.planted_on}</div>
+          <p><a class="btn" href="plant.html?id=\${p.id}">Open details</a></p>
+        \`;
+        list.appendChild(el);
+      });
+  }
+  q.addEventListener('input', e => draw(e.target.value));
+  draw('');
+}
+load();
+</script>
+</body>
+</html>

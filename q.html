@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redirecting…</title>
+<style>
+  body{font-family:system-ui,Arial,sans-serif;display:grid;place-items:center;height:100vh;margin:0}
+  .card{border:1px solid #ddd;border-radius:12px;padding:16px;max-width:600px;text-align:center}
+  a.btn{display:inline-block;margin-top:10px;padding:8px 12px;border:1px solid #333;border-radius:8px;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="card">
+  <h2>Opening plant page…</h2>
+  <p id="msg">Please wait</p>
+  <a id="fallback" class="btn" href="#">Open manually</a>
+</div>
+
+<script>
+async function go(){
+  // Get ID from URL (?id=RVN001 etc.)
+  const params = new URLSearchParams(location.search);
+  const id = params.get('id');
+
+  // Load redirects.json
+  const res = await fetch('data/redirects.json');
+  const map = await res.json();
+
+  // Lookup destination
+  const target = map[id] || ('plant.html?id=' + id);
+
+  // Update fallback button
+  document.getElementById('fallback').href = target;
+  document.getElementById('msg').textContent = "If not redirected automatically, tap below.";
+
+  // Redirect
+  setTimeout(() => { location.href = target; }, 400);
+}
+
+go();
+</script>
+
+</body>
+</html>

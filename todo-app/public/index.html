@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Todo Manager</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Todo Manager</h1>
+      <div class="stats" id="stats"></div>
+    </header>
+
+    <form id="add-form">
+      <div class="form-row">
+        <input
+          id="title-input"
+          type="text"
+          placeholder="Add a new task…"
+          autocomplete="off"
+          required
+        />
+        <select id="priority-input">
+          <option value="low">Low</option>
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+        </select>
+        <input id="due-input" type="date" title="Due date (optional)" />
+        <button type="submit">Add</button>
+      </div>
+    </form>
+
+    <div class="toolbar">
+      <div class="filters">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="active">Active</button>
+        <button class="filter-btn" data-filter="completed">Completed</button>
+      </div>
+      <div class="sort-row">
+        <label for="sort-select">Sort:</label>
+        <select id="sort-select">
+          <option value="createdAt-desc">Newest first</option>
+          <option value="createdAt-asc">Oldest first</option>
+          <option value="priority">Priority</option>
+          <option value="dueDate">Due date</option>
+        </select>
+      </div>
+      <button id="clear-btn" class="danger-btn">Clear completed</button>
+    </div>
+
+    <ul id="todo-list"></ul>
+
+    <p id="empty-msg" class="empty" hidden>No tasks here. Add one above!</p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
